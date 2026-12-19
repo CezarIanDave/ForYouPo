@@ -1,7 +1,7 @@
 
 // ==========================================
 // OPEN WHEN... — A LITTLE PIECE OF MY HEART
-// COMPLETE FIXED JAVASCRIPT
+// COMPLETE JAVASCRIPT — UPDATED CHORUS MUSIC
 // ==========================================
 
 
@@ -30,6 +30,7 @@ function showScreen(screenId) {
         selectedScreen.classList.add("active");
     }
 
+    // Stop music when leaving Memories
     if (screenId !== "memoriesSection") {
         stopMusic();
     }
@@ -43,35 +44,60 @@ navButtons.forEach(button => {
 
 
 // ==========================================
-// MEMORY MUSIC PLAYER — PURE MP3
+// MEMORY MUSIC PLAYER — CHORUS ONLY
 // ==========================================
 
 const songs = {
-    beginning: "music/music1.mp3",
-    favorite: "music/music2.mp3",
-    adventures: "music/music3.mp3",
-    forever: "music/music4.mp3"
+    beginning: {
+        src: "music/music1.mp3",
+        sections: [[58, 95], [151, 185]]
+    },
+
+    favorite: {
+        src: "music/music2.mp3",
+        sections: [[62, 81]]
+    },
+
+    adventures: {
+        src: "music/music3.mp3",
+        sections: [[233, 262]]
+    },
+
+    forever: {
+        src: "music/music4.mp3",
+        sections: [[106, 134]]
+    }
 };
 
 const audioPlayer = new Audio();
+
 audioPlayer.loop = false;
 
 let currentSong = null;
+let currentSectionIndex = 0;
 let isPaused = false;
+let isChangingSection = false;
 
+
+// Play or pause a memory song
 function playMemorySong(songKey) {
     const song = songs[songKey];
 
     if (!song) return;
 
+    // If the same photo is clicked, pause or resume
     if (currentSong === songKey) {
+
         if (isPaused) {
             audioPlayer.play()
                 .then(() => {
                     isPaused = false;
                     updateMusicStatus();
                 })
-                .catch(error => console.error(error));
+                .catch(error => {
+                    console.error("Playback error:", error);
+                });
+
         } else {
             audioPlayer.pause();
             isPaused = true;
@@ -81,40 +107,100 @@ function playMemorySong(songKey) {
         return;
     }
 
+    // Stop previous song before switching
     audioPlayer.pause();
-    audioPlayer.currentTime = 0;
 
     currentSong = songKey;
+    currentSectionIndex = 0;
     isPaused = false;
+    isChangingSection = false;
 
-    audioPlayer.src = song;
+    audioPlayer.src = song.src;
     audioPlayer.load();
 
+    // Wait until the MP3 is ready
+    audioPlayer.addEventListener("loadedmetadata", function startSong() {
+
+        audioPlayer.removeEventListener("loadedmetadata", startSong);
+
+        playCurrentChorus();
+
+    });
+
+}
+
+
+// Play the current chorus section
+function playCurrentChorus() {
+    if (!currentSong) return;
+
+    const song = songs[currentSong];
+    const section = song.sections[currentSectionIndex];
+
+    if (!section) {
+        stopMusic();
+        return;
+    }
+
+    isChangingSection = true;
+
+    // Jump to the chorus starting timestamp
+    audioPlayer.currentTime = section[0];
+
     audioPlayer.play()
-        .then(updateMusicStatus)
-        .catch(error => {
-            console.error("MP3 playback error:", error);
-
-            alert(
-                "Unable to play this song. Check if the MP3 is uploaded inside the music folder."
-            );
-
-            currentSong = null;
+        .then(() => {
+            isChangingSection = false;
             isPaused = false;
+            updateMusicStatus();
+        })
+        .catch(error => {
+            console.error("Chorus playback error:", error);
+
+            isChangingSection = false;
+            isPaused = true;
             updateMusicStatus();
         });
 }
 
+
+// Automatically move to the next chorus section
+audioPlayer.addEventListener("timeupdate", () => {
+
+    if (!currentSong || isPaused || isChangingSection) return;
+
+    const song = songs[currentSong];
+    const section = song.sections[currentSectionIndex];
+
+    if (section && audioPlayer.currentTime >= section[1]) {
+
+        currentSectionIndex++;
+
+        if (currentSectionIndex < song.sections.length) {
+            playCurrentChorus();
+        } else {
+            stopMusic();
+        }
+    }
+
+});
+
+
+// Stop music completely
 function stopMusic() {
     audioPlayer.pause();
+
     audioPlayer.currentTime = 0;
 
     currentSong = null;
+    currentSectionIndex = 0;
     isPaused = false;
+    isChangingSection = false;
 
     updateMusicStatus();
 }
 
+
+// Update music status
 function updateMusicStatus() {
     const indicator = document.getElementById("musicStatus");
 
@@ -122,32 +208,43 @@ function updateMusicStatus() {
 
     if (!currentSong) {
         indicator.textContent = "♫ No music playing";
+
     } else if (isPaused) {
         indicator.textContent = "♫ Music paused";
+
     } else {
         indicator.textContent = "♫ Playing your memory song";
     }
 }
 
+
+// Connect music to memory cards
 document.querySelectorAll(".memory-card").forEach(card => {
+
     card.addEventListener("click", () => {
         playMemorySong(card.dataset.song);
     });
 
+    // Keyboard support
     card.addEventListener("keydown", event => {
+
         if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             playMemorySong(card.dataset.song);
         }
+
     });
+
 });
 
+
+// Stop when the MP3 finishes
 audioPlayer.addEventListener("ended", () => {
-    currentSong = null;
-    isPaused = false;
-    updateMusicStatus();
+    stopMusic();
 });
 
+
+// Stop music when the website is closed
 window.addEventListener("beforeunload", () => {
     audioPlayer.pause();
 });
@@ -157,8 +254,8 @@ window.addEventListener("beforeunload", () => {
 // OPEN WHEN LETTERS
 // ==========================================
 
-// IMPORTANT: These messages are stored in JavaScript.
-// The cards will be automatically created inside lettersGrid.
+// These messages are stored in JavaScript.
+// Cards will be automatically created inside lettersGrid.
 
 const letters = {
 
@@ -353,9 +450,11 @@ try {
     if (!Array.isArray(openedLetters)) {
         openedLetters = [];
     }
+
 } catch (error) {
     openedLetters = [];
 }
+
 
 function createLetterCards() {
     if (!lettersGrid) return;
@@ -389,10 +488,12 @@ function createLetterCards() {
         });
 
         card.addEventListener("keydown", event => {
+
             if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
                 openLetter(key);
             }
+
         });
 
         lettersGrid.appendChild(card);
@@ -411,6 +512,7 @@ const letterBody = document.getElementById("letterBody");
 const letterIcon = document.getElementById("letterIcon");
 const letterSubtitle = document.getElementById("letterSubtitle");
 
+
 function openLetter(letterKey) {
     const letter = letters[letterKey];
 
@@ -421,10 +523,12 @@ function openLetter(letterKey) {
     letterIcon.textContent = letter.icon;
     letterSubtitle.textContent = letter.subtitle;
 
-    // Original CSS uses .show for modals.
+    // Show the modal
     letterModal.classList.add("show");
 
+    // Save opened letter
     if (!openedLetters.includes(letterKey)) {
+
         openedLetters.push(letterKey);
 
         localStorage.setItem(
@@ -437,18 +541,24 @@ function openLetter(letterKey) {
     updateLetterProgress();
 }
 
+
 function closeLetter() {
     if (letterModal) {
         letterModal.classList.remove("show");
     }
 }
 
+
 if (letterModal) {
+
     letterModal.addEventListener("click", event => {
+
         if (event.target === letterModal) {
             closeLetter();
         }
+
     });
+
 }
 
 
@@ -457,6 +567,7 @@ if (letterModal) {
 // ==========================================
 
 function updateLetterProgress() {
+
     const totalLetters = Object.keys(letters).length;
     const openedCount = openedLetters.length;
 
@@ -475,12 +586,15 @@ function updateLetterProgress() {
     }
 
     if (finalSurprise) {
+
         if (openedCount >= totalLetters) {
             finalSurprise.classList.remove("hidden");
         } else {
             finalSurprise.classList.add("hidden");
         }
+
     }
+
 }
 
 
@@ -490,27 +604,38 @@ function updateLetterProgress() {
 
 const surpriseModal = document.getElementById("surpriseModal");
 
+
 function openSurprise() {
+
     if (
         openedLetters.length >= Object.keys(letters).length &&
         surpriseModal
     ) {
         surpriseModal.classList.add("show");
     }
+
 }
 
+
 function closeSurprise() {
+
     if (surpriseModal) {
         surpriseModal.classList.remove("show");
     }
+
 }
 
+
 if (surpriseModal) {
+
     surpriseModal.addEventListener("click", event => {
+
         if (event.target === surpriseModal) {
             closeSurprise();
         }
+
     });
+
 }
 
 
@@ -519,6 +644,7 @@ if (surpriseModal) {
 // ==========================================
 
 function createFloatingHeart() {
+
     const heart = document.createElement("div");
 
     heart.classList.add("floating-heart");
@@ -529,14 +655,19 @@ function createFloatingHeart() {
         heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
 
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
-    heart.style.fontSize = (12 + Math.random() * 18) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    heart.style.fontSize =
+        (12 + Math.random() * 18) + "px";
 
     document.body.appendChild(heart);
 
     setTimeout(() => {
         heart.remove();
     }, 10000);
+
 }
 
 setInterval(createFloatingHeart, 1000);
@@ -547,7 +678,9 @@ setInterval(createFloatingHeart, 1000);
 // ==========================================
 
 createLetterCards();
+
 updateLetterProgress();
+
 updateMusicStatus();
 
 console.log("Open When... website loaded successfully! 💙");
