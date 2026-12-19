@@ -15,15 +15,17 @@
 <body>
 
     <div class="background-hearts" id="backgroundHearts"></div>
+    <div class="dark-flower-layer" id="darkFlowers"></div>
 
     <header class="header">
         <div class="logo">♡ For My Babab</div>
 
         <nav>
-            <button class="nav-btn active" data-screen="home">Home</button>
-            <button class="nav-btn" data-screen="memoriesSection">Memories</button>
-            <button class="nav-btn" data-screen="lettersSection">Letters</button>
-        </nav>
+    <button class="nav-btn active" data-screen="home">Home</button>
+    <button class="nav-btn" data-screen="memoriesSection">Memories</button>
+    <button class="nav-btn" data-screen="lettersSection">Letters</button>
+    <button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+    </nav>
     </header>
 
     <main>
@@ -31,23 +33,37 @@
         <!-- HOME -->
         <section class="screen active home-section" id="home">
             <div class="home-content">
-                <div class="small-label">A LITTLE WEBSITE MADE WITH LOVE ♡</div>
+
+                <div class="small-label">A LITTLE WEBSITE MADE WITH MY LOVE KOWII ♡</div>
+
+                <!-- FLOATING HOME PHOTO -->
+                <div class="home-photo-wrapper">
+                    <img
+                        src="image/photo5.jpg"
+                        alt="Our favorite picture"
+                        class="home-floating-photo"
+                    >
+                    <span class="photo-heart">♡</span>
+                </div>
 
                 <h1>To My Favorite<br><span>Person,</span></h1>
 
                 <p class="home-message">
                     I made this little place just for you, babab.
-                    A place filled with memories, words, and little reminders
-                    of how much you mean to me.
+                     Simple ra ni pero with love.
                 </p>
 
-                <p class="home-love">I hope you always remember how loved you are. ♡</p>
+                <p class="home-love">
+                    I hope you always remember how loved you are. <BR>
+                    PREPARE TISSUES AHHAHAHAHA CHAROT ♡
+                </p>
 
                 <button class="primary-btn" onclick="showScreen('memoriesSection')">
                     Explore Our Memories ♡
                 </button>
 
                 <div class="home-decoration">♡ &nbsp; ∞ &nbsp; ♡</div>
+
             </div>
         </section>
 
@@ -108,6 +124,7 @@
             <div class="memory-footer">
                 Every picture holds a memory, and every memory has you. ♡
             </div>
+
         </section>
 
 
@@ -121,6 +138,7 @@
             </div>
 
             <div class="progress-container">
+
                 <div class="progress-info">
                     <span>Your little collection of love</span>
                     <span id="progressText">0 / 8 opened</span>
@@ -129,12 +147,14 @@
                 <div class="progress-track">
                     <div class="progress-fill" id="progressFill"></div>
                 </div>
+
             </div>
 
             <div class="letters-grid" id="lettersGrid"></div>
 
             <div class="final-surprise hidden" id="finalSurprise">
                 <p>You opened every little letter! ♡</p>
+
                 <button class="primary-btn" onclick="openSurprise()">
                     One Last Surprise 💙
                 </button>
@@ -147,6 +167,7 @@
 
     <!-- LETTER MODAL -->
     <div class="modal" id="letterModal">
+
         <div class="modal-content letter-modal-content">
 
             <button class="close-btn" onclick="closeLetter()">&times;</button>
@@ -165,11 +186,13 @@
             </div>
 
         </div>
+
     </div>
 
 
     <!-- FINAL SURPRISE MODAL -->
     <div class="modal" id="surpriseModal">
+
         <div class="modal-content surprise-content">
 
             <button class="close-btn" onclick="closeSurprise()">&times;</button>
@@ -196,11 +219,13 @@
             </p>
 
         </div>
+
     </div>
 
 
     <!-- MUSIC MODAL -->
     <div class="music-modal" id="musicModal">
+
         <div class="music-box">
 
             <button class="music-close" id="closeMusic">&times;</button>
@@ -235,9 +260,11 @@
             </p>
 
         </div>
+
     </div>
 
 
+    <!-- JAVASCRIPT -->
     <script src="script.js?v=2"></script>
 
 </body>

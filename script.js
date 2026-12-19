@@ -866,3 +866,68 @@ updateLetterProgress();
 updateMusicStatus();
 
 console.log("Open When... website loaded successfully! 💙");
+
+/* ==========================================
+   DARK MODE + BLUE FLOWER GARDEN
+========================================== */
+
+const themeToggle = document.getElementById("themeToggle");
+const darkFlowers = document.getElementById("darkFlowers");
+
+// Create the flower decorations
+function createDarkFlowers() {
+    if (!darkFlowers || darkFlowers.children.length > 0) return;
+
+    const flowerTypes = ["🌷", "🌹", "🌷", "🌹", "🌷", "🌹"];
+
+    for (let i = 0; i < 35; i++) {
+        const flower = document.createElement("span");
+
+        flower.className = "dark-flower";
+        flower.textContent = flowerTypes[i % flowerTypes.length];
+
+        flower.style.left = Math.random() * 100 + "%";
+        flower.style.animationDuration = (12 + Math.random() * 15) + "s";
+        flower.style.animationDelay = (Math.random() * 15) + "s";
+
+        darkFlowers.appendChild(flower);
+    }
+}
+
+// Change theme
+function updateThemeButton() {
+    if (!themeToggle) return;
+
+    const isDark = document.body.classList.contains("dark-mode");
+
+    themeToggle.textContent = isDark
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+}
+
+// Restore saved theme
+const savedTheme = localStorage.getItem("babab_theme");
+
+if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+    createDarkFlowers();
+}
+
+updateThemeButton();
+
+// Toggle dark and light mode
+if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+
+        const isDark = document.body.classList.contains("dark-mode");
+
+        localStorage.setItem("babab_theme", isDark ? "dark" : "light");
+
+        if (isDark) {
+            createDarkFlowers();
+        }
+
+        updateThemeButton();
+    });
+}
