@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open When... | A Little Piece of My Heart</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-hearts" id="backgroundHearts"></div>
+
+    <header class="header">
+        <div class="logo">♡ For My Babab</div>
+
+        <nav>
+            <button class="nav-btn active" data-screen="home">Home</button>
+            <button class="nav-btn" data-screen="memoriesSection">Memories</button>
+            <button class="nav-btn" data-screen="lettersSection">Letters</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HOME -->
+        <section class="screen active home-section" id="home">
+            <div class="home-content">
+                <div class="small-label">A LITTLE WEBSITE MADE WITH LOVE ♡</div>
+
+                <h1>To My Favorite<br><span>Person,</span></h1>
+
+                <p class="home-message">
+                    I made this little place just for you, babab.
+                    A place filled with memories, words, and little reminders
+                    of how much you mean to me.
+                </p>
+
+                <p class="home-love">I hope you always remember how loved you are. ♡</p>
+
+                <button class="primary-btn" onclick="showScreen('memoriesSection')">
+                    Explore Our Memories ♡
+                </button>
+
+                <div class="home-decoration">♡ &nbsp; ∞ &nbsp; ♡</div>
+            </div>
+        </section>
+
+
+        <!-- MEMORIES -->
+        <section class="screen memories-section" id="memoriesSection">
+
+            <div class="section-heading">
+                <div class="small-label">OUR LITTLE WORLD</div>
+                <h2>Moments With You <span>♡</span></h2>
+                <p>Click each picture and listen to its special song.</p>
+            </div>
+
+            <div class="memory-grid">
+
+                <div class="memory-card" data-song="beginning" tabindex="0" role="button">
+                    <div class="memory-image">
+                        <img src="image/photo1.jpg" alt="Our beginning">
+                        <div class="image-overlay">♡</div>
+                    </div>
+                    <h3>Our Beginning</h3>
+                    <p>Where our little story started.</p>
+                    <span class="song-hint">♫ Play our song</span>
+                </div>
+
+                <div class="memory-card" data-song="favorite" tabindex="0" role="button">
+                    <div class="memory-image">
+                        <img src="image/photo2.jpg" alt="Favorite moments">
+                        <div class="image-overlay">♡</div>
+                    </div>
+                    <h3>Favorite Moments</h3>
+                    <p>All the little memories I treasure.</p>
+                    <span class="song-hint">♫ Play our song</span>
+                </div>
+
+                <div class="memory-card" data-song="adventures" tabindex="0" role="button">
+                    <div class="memory-image">
+                        <img src="image/photo3.jpg" alt="Little adventures">
+                        <div class="image-overlay">♡</div>
+                    </div>
+                    <h3>Little Adventures</h3>
+                    <p>Every moment is special with you.</p>
+                    <span class="song-hint">♫ Play our song</span>
+                </div>
+
+                <div class="memory-card" data-song="forever" tabindex="0" role="button">
+                    <div class="memory-image">
+                        <img src="image/photo4.jpg" alt="Forever us">
+                        <div class="image-overlay">♡</div>
+                    </div>
+                    <h3>Forever Us</h3>
+                    <p>My favorite person, always.</p>
+                    <span class="song-hint">♫ Play our song</span>
+                </div>
+
+            </div>
+
+            <div class="memory-footer">
+                Every picture holds a memory, and every memory has you. ♡
+            </div>
+        </section>
+
+
+        <!-- LETTERS -->
+        <section class="screen letters-section" id="lettersSection">
+
+            <div class="section-heading">
+                <div class="small-label">WORDS FROM MY HEART</div>
+                <h2>Open When... <span>♡</span></h2>
+                <p>For every feeling, every moment, and every version of you.</p>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span>Your little collection of love</span>
+                    <span id="progressText">0 / 8 opened</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="letters-grid" id="lettersGrid"></div>
+
+            <div class="final-surprise hidden" id="finalSurprise">
+                <p>You opened every little letter! ♡</p>
+                <button class="primary-btn" onclick="openSurprise()">
+                    One Last Surprise 💙
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- LETTER MODAL -->
+    <div class="modal" id="letterModal">
+        <div class="modal-content letter-modal-content">
+
+            <button class="close-btn" onclick="closeLetter()">&times;</button>
+
+            <div class="letter-icon" id="letterIcon">♡</div>
+            <div class="small-label">A MESSAGE JUST FOR YOU</div>
+
+            <h2 id="letterTitle"></h2>
+            <p class="letter-subtitle" id="letterSubtitle"></p>
+
+            <div class="letter-body" id="letterBody"></div>
+
+            <div class="letter-signature">
+                Always yours,<br>
+                Your babab ♡
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- FINAL SURPRISE MODAL -->
+    <div class="modal" id="surpriseModal">
+        <div class="modal-content surprise-content">
+
+            <button class="close-btn" onclick="closeSurprise()">&times;</button>
+
+            <div class="surprise-heart">♡</div>
+            <div class="small-label">ONE LAST THING</div>
+
+            <h2>It's Always You, Babab.</h2>
+
+            <p>
+                If I could choose again, I would still choose you.
+                In every little moment, every difficult day, every laugh,
+                and every version of our story, I would still want you beside me.
+            </p>
+
+            <p>
+                I don't know exactly what the future holds, but I hope
+                we get to experience more birthdays, anniversaries,
+                adventures, and ordinary days together.
+            </p>
+
+            <p class="final-message">
+                Thank you for being you. I love you, babab. Always. 💙
+            </p>
+
+        </div>
+    </div>
+
+
+    <!-- MUSIC MODAL -->
+    <div class="music-modal" id="musicModal">
+        <div class="music-box">
+
+            <button class="music-close" id="closeMusic">&times;</button>
+
+            <div class="music-icon">♫</div>
+
+            <p class="music-label">A SONG FOR THIS MEMORY ♡</p>
+
+            <h2 id="musicTitle">Now Playing</h2>
+            <p id="musicArtist"></p>
+
+            <div class="music-animation" id="musicAnimation">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <iframe
+                id="youtubePlayer"
+                title="Memory song player"
+                width="100%"
+                height="200"
+                src="about:blank"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+
+            <p class="music-note">
+                A little song for you, babab. 💙
+            </p>
+
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
